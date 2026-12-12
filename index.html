@@ -59,6 +59,12 @@ ul.feat li::before{content:"";width:10px;height:10px;margin-top:8px;border-radiu
 .price span{font-size:13px;color:var(--mist)}
 footer{font-size:13px;color:var(--mist);text-align:center}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+/* Screenshot gallery: breaks out of the narrow column, swipe sideways, snaps to each picture. */
+.gal{margin:0 calc(50% - 50vw);padding:4px max(16px,calc(50vw - 230px)) 14px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.gal img{flex:none;width:min(62vw,250px);height:auto;aspect-ratio:720/1561;border-radius:22px;scroll-snap-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);background:var(--pine-2)}
+.galhint{font-size:13px;color:var(--mist);text-align:center;margin:-8px 0 0}
+.gal img:first-child{margin-left:auto}.gal img:last-child{margin-right:auto}
+@media (min-width:900px){.gal{padding:4px 24px 14px}.gal img{width:min(190px,calc((100vw - 140px)/7))}.galhint{display:none}}
 .nav{display:flex;gap:8px}.nav a{box-sizing:border-box;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border:1.5px solid #2F4A3C;border-radius:12px;background:#1E3329;color:#EAF0E4;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2}.nav a:hover{border-color:#4FB67F}.nav a:focus-visible{outline:3px solid #E8B422;outline-offset:2px}.nav a[aria-current=page]{background:#2F8A5B;border-color:#4FB67F}
 </style>
 <style>*{box-sizing:border-box}body{margin:0}</style>
@@ -80,13 +86,18 @@ footer{font-size:13px;color:var(--mist);text-align:center}
   <div class="get" id="get"></div>
   <p class="note" id="getnote"></p>
 
+  <div class="gal" aria-label="Screenshots from the app"><img src="shots/01_match.jpg" alt="Know who’s up every hole: match play and Stableford live with your partner" loading="eager" width="720" height="1561"><img src="shots/02_import.jpg" alt="Import a scorecard from other apps from a screenshot or photo" loading="eager" width="720" height="1561"><img src="shots/03_trend.jpg" alt="Watch your game improve with an interactive score trend" loading="lazy" width="720" height="1561"><img src="shots/04_shots.jpg" alt="See where your tee shots go: left, straight or right for every club" loading="lazy" width="720" height="1561"><img src="shots/05_holes.jpg" alt="Master every hole: your average on each hole and the best tee club" loading="lazy" width="720" height="1561"><img src="shots/06_trophies.jpg" alt="Chase your best ever with Eclectic medals and personal bests" loading="lazy" width="720" height="1561"><img src="shots/07_simple.jpg" alt="As simple as a scorecard: Score only with points on every hole" loading="lazy" width="720" height="1561"></div>
+  <p class="galhint">Swipe to see more &rsaquo;</p>
+
   <div class="card">
-    <h2>New in 2.0</h2>
+    <h2>New in 2.2</h2>
     <ul class="feat">
-      <li><span><b>Play your mates.</b> Add up to 3 partners and get match play, Stableford, gross and net results as you go, with your record against each one.</span></li>
-      <li><span><b>Just a quick game?</b> Snap the course&rsquo;s scorecard, choose Score only, and play. One big card each, Par in one tap, points worked out for you.</span></li>
-      <li><span><b>Add a course from a photo</b> of a blank paper scorecard: par and index for every set of tees.</span></li>
-      <li><span><b>New stats:</b> strokes gained putting, how close you chip with each club, and which side your big misses go.</span></li>
+      <li><span><b>Know who&rsquo;s up, every hole.</b> Match play and Stableford against your partner, with each player&rsquo;s shots shown on every hole.</span></li>
+      <li><span><b>Points as you play.</b> Your Stableford points under every hole, and your score fills in from the shots you log.</span></li>
+      <li><span><b>Easier to get around.</b> Page buttons at the bottom, a tidier round setup and bigger text.</span></li>
+      <li><span><b>Stats that pop.</b> A score trend you can tap and pinch, a score mix by par 3s, 4s and 5s, and colour bars showing where every club goes.</span></li>
+      <li><span><b>Finish round any time.</b> Keep playing, save the holes you played (or as 9 holes) or discard it.</span></li>
+      <li><span><b>More to log, if you want:</b> shots before the approach, drive distance and trouble left, straight or right.</span></li>
     </ul>
   </div>
 
@@ -101,7 +112,7 @@ footer{font-size:13px;color:var(--mist);text-align:center}
   <div class="card">
     <h2>What you get</h2>
     <ul class="feat">
-      <li><span><b>Play comps in MiScore? Share your scorecard straight in.</b> In MiScore tap Share Scorecard and choose Golf Stats Tracker. No retyping. Arccos and Garmin Golf screenshots work too.</span></li>
+      <li><span><b>Play comps in MiScore? Share your scorecard straight in.</b> In MiScore tap Share Scorecard and choose Golf Stats Tracker. No retyping. Arccos and Garmin Golf screenshots work too, and so does Garmin&rsquo;s round share picture.</span></li>
       <li><span><b>Scores only? That&rsquo;s fine.</b> Your Eclectic medals, Stableford points and trophies are worked out for you.</span></li>
       <li><span><b>Built for Australian golf.</b> Daily handicap shots by stroke index, Stableford, net scores, 9-hole comps and 9&nbsp;+&nbsp;9 courses like Indooroopilly West.</span></li>
       <li><span><b>Log a hole in seconds.</b> Choose Score only, Quick (score, fairway, green, putts) or Full (adds clubs, approach and chipping).</span></li>
