@@ -58,6 +58,9 @@ ul.feat li::before{content:"";width:10px;height:10px;margin-top:8px;border-radiu
 .price b{display:block;font-size:22px;font-family:var(--display)}
 .price span{font-size:13px;color:var(--mist)}
 .rev{margin:0;padding:12px 0 0;border-top:1px solid var(--line)}.rev:first-of-type{border-top:none;padding-top:0}.rev .stars{color:var(--flag);letter-spacing:2px;font-size:15px}.rev blockquote{margin:4px 0 6px;font-size:16px;line-height:1.45}.rev figcaption{font-size:14px;color:var(--mist)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.steps li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:15px;line-height:1.3}.steps li>b{width:30px;height:30px;border-radius:50%;background:var(--leaf);color:var(--pine);display:grid;place-items:center;font-size:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles div{background:var(--pine-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.tiles i{font-style:normal;font-size:24px}.tiles b{font-size:16px;line-height:1.25}.tiles span{font-size:14px;color:var(--mist);line-height:1.35}
+#revh .stars{color:var(--flag);letter-spacing:2px;margin-left:6px}
 footer{font-size:13px;color:var(--mist);text-align:center}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 /* Screenshot slideshow: one phone at a time, arrows, dots, swipe. */
@@ -91,61 +94,38 @@ footer{font-size:13px;color:var(--mist);text-align:center}
   <div class="get" id="get"></div>
   <p class="note" id="getnote"></p>
 
-  <div class="show" aria-roledescription="carousel" aria-label="Screenshots from the app"><button class="arw" id="prv" aria-label="Previous screenshot">&lsaquo;</button><div class="track" id="trk" tabindex="0"><img src="shots/01_match.jpg" alt="Know who’s up every hole: match play and Stableford live with your partner" loading="eager" width="720" height="1561"><img src="shots/02_import.jpg" alt="Import a scorecard from other apps from a screenshot or photo" loading="lazy" width="720" height="1561"><img src="shots/03_trend.jpg" alt="Watch your game improve with an interactive score trend" loading="lazy" width="720" height="1561"><img src="shots/04_shots.jpg" alt="See where your tee shots go: left, straight or right for every club" loading="lazy" width="720" height="1561"><img src="shots/05_holes.jpg" alt="Master every hole: your average on each hole and the best tee club" loading="lazy" width="720" height="1561"><img src="shots/06_trophies.jpg" alt="Chase your best ever with Eclectic medals and personal bests" loading="lazy" width="720" height="1561"><img src="shots/07_simple.jpg" alt="As simple as a scorecard: Score only with points on every hole" loading="lazy" width="720" height="1561"></div><button class="arw" id="nxt" aria-label="Next screenshot">&rsaquo;</button></div><div class="dots" id="dts"></div><script>(function(){var t=document.getElementById("trk"),im=t.querySelectorAll("img"),d=document.getElementById("dts"),p=document.getElementById("prv"),n=document.getElementById("nxt"),cur=0,timer=null,b=[];for(var k=0;k<im.length;k++){var x=document.createElement("button");x.setAttribute("aria-label","Screenshot "+(k+1));(function(k){x.onclick=function(){stop();go(k)}})(k);d.appendChild(x);b.push(x)}function go(k){k=(k+im.length)%im.length;t.scrollTo({left:k*t.clientWidth,behavior:"smooth"})}function upd(){cur=Math.round(t.scrollLeft/t.clientWidth);for(var k=0;k<b.length;k++)b[k].setAttribute("aria-current",k===cur?"true":"false")}t.addEventListener("scroll",function(){window.requestAnimationFrame(upd)});p.onclick=function(){stop();go(cur-1)};n.onclick=function(){stop();go(cur+1)};t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){stop();go(cur+1)}if(e.key==="ArrowLeft"){stop();go(cur-1)}});function stop(){if(timer){clearInterval(timer);timer=null}}["touchstart","wheel","mousedown"].forEach(function(ev){t.addEventListener(ev,stop,{passive:true})});var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm)timer=setInterval(function(){go(cur+1)},4500);upd()})();</script>
+  <div class="show" aria-roledescription="carousel" aria-label="Screenshots from the app"><button class="arw" id="prv" aria-label="Previous screenshot">&lsaquo;</button><div class="track" id="trk" tabindex="0"><img src="shots/01_match.jpg" alt="Know who’s up every hole: match play and Stableford live with your partner" loading="eager" width="720" height="1561"><img src="shots/02_import3.jpg" alt="Import your round in 3 taps: tap Share, choose Golf Stats Tracker, done" loading="lazy" width="720" height="1561"><img src="shots/03_trend.jpg" alt="Watch your game improve with an interactive score trend" loading="lazy" width="720" height="1561"><img src="shots/04_shots.jpg" alt="See where your tee shots go: left, straight or right for every club" loading="lazy" width="720" height="1561"><img src="shots/05_holes.jpg" alt="Master every hole: your average on each hole and the best tee club" loading="lazy" width="720" height="1561"><img src="shots/06_trophies.jpg" alt="Chase your best ever with Eclectic medals and personal bests" loading="lazy" width="720" height="1561"><img src="shots/07_simple.jpg" alt="As simple as a scorecard: Score only with points on every hole" loading="lazy" width="720" height="1561"></div><button class="arw" id="nxt" aria-label="Next screenshot">&rsaquo;</button></div><div class="dots" id="dts"></div><script>(function(){var t=document.getElementById("trk"),im=t.querySelectorAll("img"),d=document.getElementById("dts"),p=document.getElementById("prv"),n=document.getElementById("nxt"),cur=0,timer=null,b=[];for(var k=0;k<im.length;k++){var x=document.createElement("button");x.setAttribute("aria-label","Screenshot "+(k+1));(function(k){x.onclick=function(){stop();go(k)}})(k);d.appendChild(x);b.push(x)}function go(k){k=(k+im.length)%im.length;t.scrollTo({left:k*t.clientWidth,behavior:"smooth"})}function upd(){cur=Math.round(t.scrollLeft/t.clientWidth);for(var k=0;k<b.length;k++)b[k].setAttribute("aria-current",k===cur?"true":"false")}t.addEventListener("scroll",function(){window.requestAnimationFrame(upd)});p.onclick=function(){stop();go(cur-1)};n.onclick=function(){stop();go(cur+1)};t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){stop();go(cur+1)}if(e.key==="ArrowLeft"){stop();go(cur-1)}});function stop(){if(timer){clearInterval(timer);timer=null}}["touchstart","wheel","mousedown"].forEach(function(ev){t.addEventListener(ev,stop,{passive:true})});var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm)timer=setInterval(function(){go(cur+1)},4500);upd()})();</script>
 
-  <section class="card" aria-labelledby="revh">
-    <h2 id="revh">What golfers say</h2>
-    <figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><b>Love the Golf Stats Tracker.</b> “Being someone who plays five times a week I can already see trends in my game that need addressing. Absolutely backs up where I need to improve and now on the range or around the practice green I know the areas of my game that I have to dedicate the most time.”</blockquote><figcaption>Tom Hislop · App Store</figcaption></figure>
-    <figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><b>So comprehensive with great analytics.</b> “This isn’t your typical golf app, it’s clearly made by a golfer and for golfers who play regularly and want deeper insights of their game.”</blockquote><figcaption>Roy B_55 · App Store</figcaption></figure>
-    <figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><b>Great app.</b> “I enjoyed this app, as it focuses on what I should be working on. Great app!”</blockquote><figcaption>App Store review</figcaption></figure>
+  <section class="card" aria-labelledby="imph">
+    <h2 id="imph">Play comps in MiScore? Import in 3 taps</h2>
+    <ol class="steps"><li><b>1</b><span>Tap <b>Share Scorecard</b></span></li><li><b>2</b><span>Choose <b>Golf Stats Tracker</b></span></li><li><b>3</b><span>Done. No retyping</span></li></ol>
+    <p class="note">Arccos and Garmin Golf screenshots work too.</p>
   </section>
 
-  <div class="card">
-    <h2>New in 2.2</h2>
-    <ul class="feat">
-      <li><span><b>Know who&rsquo;s up, every hole.</b> Match play and Stableford against your partner, with each player&rsquo;s shots shown on every hole.</span></li>
-      <li><span><b>Points as you play.</b> Your Stableford points under every hole, and your score fills in from the shots you log.</span></li>
-      <li><span><b>Easier to get around.</b> Page buttons at the bottom, a tidier round setup and bigger text.</span></li>
-      <li><span><b>Stats that pop.</b> A score trend you can tap and pinch, a score mix by par 3s, 4s and 5s, and colour bars showing where every club goes.</span></li>
-      <li><span><b>Finish round any time.</b> Keep playing, save the holes you played (or as 9 holes) or discard it.</span></li>
-      <li><span><b>More to log, if you want:</b> shots before the approach, drive distance and trouble left, straight or right.</span></li>
-    </ul>
+  <div class="tiles">
+    <div><i aria-hidden="true">&#x1F3AF;</i><b>Where you lose shots</b><span>Off the tee, approach, short game or putting, with practice tips</span></div>
+    <div><i aria-hidden="true">&#x1F91D;</i><b>Play your mates</b><span>Match play and Stableford, hole by hole</span></div>
+    <div><i aria-hidden="true">&#x1F3C5;</i><b>Scores only? Fine</b><span>Eclectic, points and trophies done for you</span></div>
+    <div><i aria-hidden="true">&#x1F512;</i><b>Private</b><span>No account, no ads, no tracking</span></div>
   </div>
 
-  <div class="card" aria-label="Example from the app">
-    <h2>Where you lose shots <span style="text-transform:none;letter-spacing:0">(example)</span></h2>
-    <div class="leak"><span>Missed greens</span><i style="width:100%"></i><span>7.8</span></div>
-    <div class="leak"><span>Missed fairways</span><i style="width:40%"></i><span>3.1</span></div>
-    <div class="leak"><span>3-putts</span><i style="width:12%"></i><span>0.9</span></div>
-    <p class="note">Shots lost per 18 holes, worked out from your own rounds, with tips on what to practise.</p>
-  </div>
+  <section class="card" aria-labelledby="newh">
+    <h2 id="newh">New in 2.3</h2>
+    <p class="note" style="margin:0">Score by tee club for every hole &middot; fairways and penalties ranked by hole &middot; bunker and tree shots kept separate &middot; a tidier round screen.</p>
+  </section>
 
-  <div class="card">
-    <h2>What you get</h2>
-    <ul class="feat">
-      <li><span><b>Play comps in MiScore? Share your scorecard straight in.</b> In MiScore tap Share Scorecard and choose Golf Stats Tracker. No retyping. Arccos and Garmin Golf screenshots work too, and so does Garmin&rsquo;s round share picture.</span></li>
-      <li><span><b>Scores only? That&rsquo;s fine.</b> Your Eclectic medals, Stableford points and trophies are worked out for you.</span></li>
-      <li><span><b>Built for Australian golf.</b> Daily handicap shots by stroke index, Stableford, net scores, 9-hole comps and 9&nbsp;+&nbsp;9 courses like Indooroopilly West.</span></li>
-      <li><span><b>Log a hole in seconds.</b> Choose Score only, Quick (score, fairway, green, putts) or Full (adds clubs, approach and chipping).</span></li>
-      <li><span><b>Find your course online</b> with par and stroke index for every tee box already filled in, or add one from a photo of the scorecard.</span></li>
-      <li><span><b>See where you lose shots:</b> fairways, greens in regulation, up and downs and putts, with tips on what to practise.</span></li>
-      <li><span><b>Trophy cabinet</b> with personal bests for 9 and 18 holes, plus Eclectic medals for every course you play.</span></li>
-      <li><span><b>Play your mates</b> with match play, Stableford, gross and net results, and share your round as a scorecard picture.</span></li>
-      <li><span><b>Seasons</b> so your stats start fresh each year, and a tidy PDF report for your coach.</span></li>
-      <li><span><b>Private.</b> No account, no ads, no tracking. Works offline and your rounds stay on your phone.</span></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Eclectic medals</h2>
-    <div class="medals"><span>&#x1F949; Bronze &middot; all bogeys</span><span>&#x1F948; Silver &middot; all pars</span><span>&#x1F947; Gold &middot; all birdies</span><span>&#x1F48E; Platinum &middot; all eagles</span></div>
-    <p class="note">Your best score on each hole across every round at a course.</p>
-  </div>
+  <section class="card" aria-labelledby="revh">
+    <h2 id="revh">What golfers say <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></h2>
+    <figure class="rev"><blockquote>&ldquo;&hellip;now on the range or around the practice green I know the areas of my game that I have to dedicate the most time.&rdquo;</blockquote><figcaption>Tom Hislop &middot; App Store</figcaption></figure>
+    <figure class="rev"><blockquote>&ldquo;This isn&rsquo;t your typical golf app, it&rsquo;s clearly made by a golfer and for golfers&hellip;&rdquo;</blockquote><figcaption>Roy B_55 &middot; App Store</figcaption></figure>
+  </section>
 
   <div class="price">
     <div><b>3 rounds</b><span>free to try</span></div>
     <div><b>A$4.99</b><span>once, to unlock for good</span></div>
   </div>
+
+  <p class="note" style="text-align:center">Everything it does: <a href="help" style="color:var(--leaf)">see Help</a></p>
 
   <footer>Made in Brisbane by Kifty Productions &middot; <a href="help" style="color:inherit">Help</a> &middot; <a href="privacy" style="color:inherit">Privacy</a></footer>
 </div>
